@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async Javascript
 Plugin URI: http://www.cloughit.com.au/wordpress/plugins/async-javascript-wordpress-plugin/
 Description: Async Javascript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.02.16
+Version: 1.16.02.17
 Author: David Clough (cloughit)
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -21,6 +21,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
  */
 add_action('admin_init','aj_admin_init');
 function aj_admin_init() {
+    define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
+    define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
     wp_register_style(
         'aj_admin_styles',
         plugins_url('/css/admin.css',__FILE__)
@@ -136,7 +138,7 @@ function async_javascript_admin() {
                             <input type="submit" name="Submit" value="Update" />
                         </td>
                         <td style="width:33%;">
-                            <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="images/async-javascript-pro.jpg"></a>
+                            <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="<?php echo AJ_PLUGIN_URL; ?>images/async-javascript-pro.jpg"></a>
                         </td>
                     </tr>
                 </tbody>

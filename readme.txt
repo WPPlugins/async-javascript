@@ -4,7 +4,7 @@ Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
 Tested up to: 4.4.2
-Stable tag: 1.16.02.16
+Stable tag: 1.16.02.17
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,7 +62,7 @@ Please lodge a support request at https://wordpress.org/support/plugin/async-jav
 
 == Changelog ==
 
-= 1.16.02.16 =
+= 1.16.02.17 =
 
 * NEW: Added information for Async Javascript Pro
 
