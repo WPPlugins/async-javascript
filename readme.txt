@@ -4,7 +4,7 @@ Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
 Tested up to: 4.4.2
-Stable tag: 1.16.02.17
+Stable tag: 1.16.02.18
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,15 @@ Eliminate Render-blocking Javascript in above-the-fold content with Async Javasc
 Render-blocking Javascript prevents above-the-fold content on your page from being rendered until the javascript has finished loading.  This can impact on your page speed and ultimately your ranking within search engines.  It can also impact your users experience.
 
 Async Javascript adds a 'async' or 'defer' attribute to all scripts loaded by the WordPress wp_enqueue_script function.  This 'async' or 'defer' attribute forces the javascript to be loaded asynchronously or deferred, therefore speeding up page delivery.
+
+<em>Take full control with </em><strong>Async Javascript Pro</strong>
+
+* Selective 'async'
+* Selective 'defer'
+* Exclude individual scripts
+* Exclude plugins
+
+<a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a>
 
 == Installation ==
 
@@ -61,6 +70,10 @@ Please lodge a support request at https://wordpress.org/support/plugin/async-jav
 1. this screen shot description corresponds to async-javascript-screenshot1.jpg and shows the admin page for Async Javascript
 
 == Changelog ==
+
+= 1.16.02.18 =
+
+* NEW: Added dismissable upgrade notice
 
 = 1.16.02.17 =
 

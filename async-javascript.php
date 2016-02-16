@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async Javascript
 Plugin URI: http://www.cloughit.com.au/wordpress/plugins/async-javascript-wordpress-plugin/
 Description: Async Javascript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.02.17
+Version: 1.16.02.18
 Author: David Clough (cloughit)
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,6 +23,7 @@ add_action('admin_init','aj_admin_init');
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
+    define( 'AJ_VERSION', '1.16.02.18' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url('/css/admin.css',__FILE__)
@@ -34,6 +35,22 @@ function aj_admin_init() {
         array('jquery'),
         time()
     );
+    wp_localize_script( 'aj_admin_scripts', 'aj', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
+}
+/**
+ *  async_javascript_menu()
+ *
+ *  register admin menu
+ *
+ *  @param      n/a
+ *  @return     n/a
+ */
+add_action( 'admin_notices', 'async_javascript_upgrade_notice' );
+function async_javascript_upgrade_notice() {
+    $aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
+    if ( $aj_upgrade_notice != AJ_VERSION ) {
+        echo '<div class="notice notice-warning is-dismissible aj-upgrade-notice"><p><em>Take full control with </em><strong>Async Javascript Pro.</strong> <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a></p></div>';
+    }
 }
 /**
  *  async_javascript_menu()
@@ -73,7 +90,7 @@ function async_javascript_admin() {
             <table class="form-table" width="100%" cellpadding="10">
                 <tbody>
                     <tr>
-                        <td style="width:67%;">
+                        <td style="width:67%;vertical-align: top;">
                             <table class="form-table" width="100%" cellpadding="10">
                                 <tbody>
                                     <tr><td scope="row" align="left" colspan="2"><h3>Enable Async Javascript</h3></td></tr>
@@ -137,7 +154,7 @@ function async_javascript_admin() {
                             <input type="hidden" name="page_options" value="aj_enabled,aj_method,autoptimize_enabled,aj_exclusions" />
                             <input type="submit" name="Submit" value="Update" />
                         </td>
-                        <td style="width:33%;">
+                        <td style="width:33%;vertical-align: top;">
                             <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="<?php echo AJ_PLUGIN_URL; ?>images/async-javascript-pro.jpg"></a>
                         </td>
                     </tr>
@@ -195,5 +212,10 @@ function my_autoptimize_defer($defer) {
             return " " . $aj_method . "='" . $aj_method . "' ";
         }
     }
+}
+add_action( 'wp_ajax_async_javascript_dismiss_upgrade', 'async_javascript_dismiss_upgrade' );
+function async_javascript_dismiss_upgrade() {
+    update_option( 'aj_upgrade_notice', AJ_VERSION );
+    die();
 }
 ?>
