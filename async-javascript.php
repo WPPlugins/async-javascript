@@ -2,9 +2,9 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 /*
 Plugin Name: Async Javascript
-Plugin URI: http://www.cloughit.com.au/wordpress/plugins/async-javascript-wordpress-plugin/
+Plugin URI: http://cloughit.com.au/product/async-javascript/
 Description: Async Javascript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.02.18
+Version: 1.16.03.10
 Author: David Clough (cloughit)
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action('admin_init','aj_admin_init');
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.02.18' );
+    define( 'AJ_VERSION', '1.16.03.10' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url('/css/admin.css',__FILE__)
@@ -36,6 +36,10 @@ function aj_admin_init() {
         time()
     );
     wp_localize_script( 'aj_admin_scripts', 'aj', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
+    register_setting( 'aj_options', 'aj_enabled' );
+    register_setting( 'aj_options', 'aj_method' );
+    register_setting( 'aj_options', 'aj_exclusions' );
+    register_setting( 'aj_options', 'autoptimize_enabled' );
 }
 /**
  *  async_javascript_menu()
