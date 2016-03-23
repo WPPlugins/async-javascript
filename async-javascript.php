@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async Javascript
 Plugin URI: http://cloughit.com.au/product/async-javascript/
 Description: Async Javascript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.03.10
+Version: 1.16.03.23
 Author: David Clough (cloughit)
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action('admin_init','aj_admin_init');
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.03.10' );
+    define( 'AJ_VERSION', '1.16.03.23' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url('/css/admin.css',__FILE__)
@@ -39,7 +39,16 @@ function aj_admin_init() {
     register_setting( 'aj_options', 'aj_enabled' );
     register_setting( 'aj_options', 'aj_method' );
     register_setting( 'aj_options', 'aj_exclusions' );
+    register_setting( 'aj_options', 'aj_upgrade_notice' );
     register_setting( 'aj_options', 'autoptimize_enabled' );
+    register_setting( 'aj_options', 'aj_autoptimize_enabled' );
+    $autoptimize_enabled = get_option('autoptimize_enabled');
+    $aj_autoptimize_enabled = get_option('aj_autoptimize_enabled');
+    if ( $autoptimize_enabled !== false && $aj_autoptimize_enabled === false ) {
+        $aj_autoptimize_enabled = $autoptimize_enabled;
+        update_option( 'aj_autoptimize_enabled', $aj_autoptimize_enabled );
+        delete_option( 'autoptimize_enabled' );
+    }
 }
 /**
  *  async_javascript_menu()
@@ -82,15 +91,18 @@ function async_javascript_admin() {
         echo '<div class="updated"><p><strong>Settings saved.</strong></p></div>';
     }
     // load settings from database
-    $aj_enabled = (get_option('aj_enabled') == 1) ? array(true,'checked','') : array(false,'','style="display:none;"');
-    $aj_method = (get_option('aj_method') != 'async') ? 'defer' : 'async';
-    $aj_exclusions = get_option('aj_exclusions');
-    $autoptimize_enabled = (get_option('autoptimize_enabled') == 1) ? 'checked' : '';
     ?>
     <div class="wrap">
         <h2>Async Javascript Settings</h2>
         <form action="options.php" method="post" name="options">
-            <?php echo wp_nonce_field('update-options'); ?>
+            <?php 
+            settings_fields( 'aj_options' );
+            do_settings_sections( 'aj_options' );
+            $aj_enabled = (get_option('aj_enabled') == 1) ? array(true,'checked','') : array(false,'','style="display:none;"');
+            $aj_method = (get_option('aj_method') != 'async') ? 'defer' : 'async';
+            $aj_exclusions = get_option('aj_exclusions');
+            $aj_autoptimize_enabled = (get_option('aj_autoptimize_enabled') == 1) ? 'checked' : '';
+            ?>
             <table class="form-table" width="100%" cellpadding="10">
                 <tbody>
                     <tr>
@@ -147,16 +159,14 @@ function async_javascript_admin() {
                                         <tr><td scope="row" align="left" colspan="2"><hr/><h4>Autoptimize - <a href="https://wordpress.org/plugins/autoptimize/" target="_blank"><?php echo 'https://wordpress.org/plugins/autoptimize/'; ?></a></h4></td></tr>
                                         <tr>
                                             <td scope="row" align="left" style="width:20%;"><label>Enable Autoptimize Support</label></td>
-                                            <td scope="row" align="left"><input type="checkbox" name="autoptimize_enabled" value="1" <?php echo $autoptimize_enabled; ?> /></td>
+                                            <td scope="row" align="left"><input type="checkbox" name="aj_autoptimize_enabled" value="1" <?php echo $aj_autoptimize_enabled; ?> /></td>
                                         </tr>
                                         <?php
                                     }
                                     ?>
                                 </tbody>
                             </table>
-                            <input type="hidden" name="action" value="update" />
-                            <input type="hidden" name="page_options" value="aj_enabled,aj_method,autoptimize_enabled,aj_exclusions" />
-                            <input type="submit" name="Submit" value="Update" />
+                            <?php submit_button(); ?> 
                         </td>
                         <td style="width:33%;vertical-align: top;">
                             <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="<?php echo AJ_PLUGIN_URL; ?>images/async-javascript-pro.jpg"></a>
@@ -181,15 +191,17 @@ function async_js($url) {
     $aj_enabled = (get_option('aj_enabled') == 1) ? true : false;
     $aj_method = (get_option('aj_method') != 'async') ? 'defer' : 'async';
     $aj_exclusions = get_option('aj_exclusions');
-    $array_exclusions = !empty($aj_exclusions) ? explode(',',$aj_exclusions) : $aj_exclusions;
+    $array_exclusions = !empty($aj_exclusions) ? explode(',',$aj_exclusions) : array();
     if (false !== $aj_enabled && false === is_admin()) {
         if (false === strpos($url,'.js')) {
             return $url;
         }
         if (is_array($array_exclusions) && !empty($array_exclusions)) {
             foreach ($array_exclusions as $exclusion) {
-                if (false !== strpos(strtolower($url),strtolower($exclusion))) {
-                    return $url;
+                if ( $exclusion != '' ) {
+                    if (false !== strpos(strtolower($url),strtolower($exclusion))) {
+                        return $url;
+                    }
                 }
             }
         }
@@ -210,9 +222,9 @@ add_filter('autoptimize_filter_js_defer','my_autoptimize_defer',11);
 function my_autoptimize_defer($defer) {
     $aj_enabled = (get_option('aj_enabled') == 1) ? true : false;
     $aj_method = (get_option('aj_method') != 'async') ? 'defer' : 'async';
-    $autoptimize_enabled = (get_option('autoptimize_enabled') == 1) ? true : false;
+    $aj_autoptimize_enabled = (get_option('aj_autoptimize_enabled') == 1) ? true : false;
     if (false !== $aj_enabled && false === is_admin()) {
-        if (false !== $autoptimize_enabled) {
+        if (false !== $aj_autoptimize_enabled) {
             return " " . $aj_method . "='" . $aj_method . "' ";
         }
     }
