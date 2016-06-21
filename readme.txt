@@ -3,8 +3,8 @@ Contributors: (cloughit)
 Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
-Tested up to: 4.4.2
-Stable tag: 1.16.03.23
+Tested up to: 4.5.2
+Stable tag: 1.16.06.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,10 @@ Please lodge a support request at https://wordpress.org/support/plugin/async-jav
 1. this screen shot description corresponds to async-javascript-screenshot1.jpg and shows the admin page for Async Javascript
 
 == Changelog ==
+
+= 1.16.06.21 =
+
+* MOD: converted from 'clean_url' to 'script_loader_tag' filter
 
 = 1.16.03.23 =
 

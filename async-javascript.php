@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async Javascript
 Plugin URI: http://cloughit.com.au/product/async-javascript/
 Description: Async Javascript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.03.23
+Version: 1.16.06.21
 Author: David Clough (cloughit)
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action('admin_init','aj_admin_init');
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.03.23' );
+    define( 'AJ_VERSION', '1.16.06.21' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url('/css/admin.css',__FILE__)
@@ -181,33 +181,34 @@ function async_javascript_admin() {
 /**
  *  async_js()
  *
- *  add 'async' attribute to '<script>' tasks called via wp_enqueue_script using the 'clean_url' filter
+ *  add 'async' or 'defer' attribute to '<script>' tasks called via wp_enqueue_script using the 'script_loader_tag' filter
  *
- *  @param      string      $url        url being processed
- *  @return     string      $url        modified url string
+ *  @param      string      $tag        The <script> tag for the enqueued script.
+ *  @param      string      $handle     The script's registered handle.
+ *  @param      string      $src        The script's source URL.
+ *  @return     string      $tag        Modified <script> tag
+ * 
  */
-add_filter('clean_url','async_js',11);
-function async_js($url) {
+add_filter('script_loader_tag','async_js',20,3);
+function async_js($tag,$handle,$src) {
     $aj_enabled = (get_option('aj_enabled') == 1) ? true : false;
     $aj_method = (get_option('aj_method') != 'async') ? 'defer' : 'async';
     $aj_exclusions = get_option('aj_exclusions');
     $array_exclusions = !empty($aj_exclusions) ? explode(',',$aj_exclusions) : array();
     if (false !== $aj_enabled && false === is_admin()) {
-        if (false === strpos($url,'.js')) {
-            return $url;
-        }
         if (is_array($array_exclusions) && !empty($array_exclusions)) {
             foreach ($array_exclusions as $exclusion) {
                 if ( $exclusion != '' ) {
-                    if (false !== strpos(strtolower($url),strtolower($exclusion))) {
-                        return $url;
+                    if (false !== strpos(strtolower($src),strtolower($exclusion))) {
+                        return $tag;
                     }
                 }
             }
         }
-        return $url . "' " . $aj_method . "='" . $aj_method;
+		$tag = str_replace( 'src=', $aj_method . "='" . $aj_method . "' src=", $tag );
+        return $tag;
     }
-    return $url;
+    return $tag;
 } // end async_js()
 /**
  *  my_autoptimize_defer()
