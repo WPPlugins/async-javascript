@@ -1,11 +1,11 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 /*
-Plugin Name: Async Javascript
+Plugin Name: Async JavaScript
 Plugin URI: http://cloughit.com.au/product/async-javascript/
-Description: Async Javascript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.06.21
-Author: David Clough (cloughit)
+Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
+Version: 1.16.06.22
+Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
 License: GNU General Public License v2 or later
@@ -23,7 +23,7 @@ add_action('admin_init','aj_admin_init');
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.06.21' );
+    define( 'AJ_VERSION', '1.16.06.22' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url('/css/admin.css',__FILE__)
@@ -58,24 +58,18 @@ function aj_admin_init() {
  *  @param      n/a
  *  @return     n/a
  */
-add_action( 'admin_notices', 'async_javascript_upgrade_notice' );
-function async_javascript_upgrade_notice() {
-    $aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
-    if ( $aj_upgrade_notice != AJ_VERSION ) {
-        echo '<div class="notice notice-warning is-dismissible aj-upgrade-notice"><p><em>Take full control with </em><strong>Async Javascript Pro.</strong> <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a></p></div>';
-    }
-}
-/**
- *  async_javascript_menu()
- *
- *  register admin menu
- *
- *  @param      n/a
- *  @return     n/a
- */
 add_action('admin_menu','async_javascript_menu');
 function async_javascript_menu() {
-    add_menu_page('Async Javascript Admin','Async Javascript','manage_options','async-javascript','async_javascript_admin');
+    //add_menu_page('Async JavaScript Admin','Async JavaScript','manage_options','async-javascript','async_javascript_admin');
+	add_submenu_page(
+		'options-general.php',
+		'Async JavaScript Admin',
+		'Async JavaScript',
+		'manage_options',
+		'async-javascript',
+		'async_javascript_admin'
+	);
+
 }
 /**
  *  async_javascript_admin()
@@ -87,15 +81,15 @@ function async_javascript_menu() {
  */
 function async_javascript_admin() {
     // Display settings saved message if optioned updated
-    if( isset($_GET['settings-updated']) && $_GET['settings-updated'] == 'true' ) {
+    /*if( isset($_GET['settings-updated']) && $_GET['settings-updated'] == 'true' ) {
         echo '<div class="updated"><p><strong>Settings saved.</strong></p></div>';
-    }
+    }*/
     // load settings from database
     ?>
     <div class="wrap">
-        <h2>Async Javascript Settings</h2>
+        <h2>Async JavaScript Settings</h2>
         <form action="options.php" method="post" name="options">
-            <?php 
+            <?php
             settings_fields( 'aj_options' );
             do_settings_sections( 'aj_options' );
             $aj_enabled = (get_option('aj_enabled') == 1) ? array(true,'checked','') : array(false,'','style="display:none;"');
@@ -106,11 +100,11 @@ function async_javascript_admin() {
             <table class="form-table" width="100%" cellpadding="10">
                 <tbody>
                     <tr>
-                        <td style="width:67%;vertical-align: top;">
+                        <td style="width:75%;vertical-align: top;">
                             <table class="form-table" width="100%" cellpadding="10">
                                 <tbody>
-                                    <tr><td scope="row" align="left" colspan="2"><h3>Enable Async Javascript</h3></td></tr>
-                                    <tr><td scope="row" align="left" colspan="2">When you enable Async Javascript, when a script is loaded via the 'wp_enqueue_script' method, this plugin will add a 'async' or 'defer' attribute.</td></tr>
+                                    <tr><td scope="row" align="left" colspan="2"><h3>Enable Async JavaScript</h3></td></tr>
+                                    <tr><td scope="row" align="left" colspan="2">When you enable Async JavaScript, when a script is loaded via the 'wp_enqueue_script' method, this plugin will add a 'async' or 'defer' attribute.</td></tr>
                                     <tr><td scope="row" align="left" colspan="2">This action helps to eliminate render-blocking JavaScript in above-the-fold content.  This can also help to increase your pagespeed which in turn will assist in improving your page ranking.</td></tr>
                                     <tr>
                                         <td scope="row" align="left" colspan="2">
@@ -122,16 +116,16 @@ function async_javascript_admin() {
                                             </ul>
                                         </td>
                                     </tr>
-                                    <tr><td scope="row" align="left" colspan="2"><strong>Note: </strong>There have been instances where enabling Async Javascript has 'broken' the javascript delivery.  Should this happen to you, I highly recommend installing the <a href="https://wordpress.org/plugins/autoptimize/" target="_blank">Autoptimize</a> plugin which will combine your javascript, further enhancing pagespeed and eliminating this issue.</td></tr>
+                                    <tr><td scope="row" align="left" colspan="2"><strong>Note: </strong>There have been instances where enabling Async JavaScript has 'broken' the javascript delivery.  Should this happen to you, I highly recommend installing the <a href="https://wordpress.org/plugins/autoptimize/" target="_blank">Autoptimize</a> plugin which will combine your javascript, further enhancing pagespeed and eliminating this issue.</td></tr>
                                     <tr>
-                                        <td scope="row" align="left" style="width:20%;"><label>Enable Async Javascript</label></td>
+                                        <td scope="row" align="left" style="width:20%;"><label>Enable Async JavaScript</label></td>
                                         <td scope="row" align="left"><input type="checkbox" name="aj_enabled" id="aj_enabled" value="1" <?php echo $aj_enabled[1]; ?> /></td>
                                     </tr>
                                 </tbody>
                             </table>
                             <table class="form-table aj_method" width="100%" cellpadding="10">
                                 <tbody>
-                                    <tr><td scope="row" align="left" colspan="2"><h3>Async Javascript Method</h3></td></tr>
+                                    <tr><td scope="row" align="left" colspan="2"><h3>Async JavaScript Method</h3></td></tr>
                                     <tr><td scope="row" align="left" colspan="2">Please select the method (async or defer) that you wish to enable:</td></tr>
                                     <tr>
                                         <td scope="row" align="left" style="width:20%;">Method</td>
@@ -151,9 +145,10 @@ function async_javascript_admin() {
                             </table>
                             <table class="form-table aj_method" width="100%" cellpadding="10">
                                 <tbody>
-                                    <tr><td scope="row" align="left" colspan="2"><hr/><h3>Async Javascript For Plugins</h3></td></tr>
-                                    <tr><td scope="row" align="left" colspan="2"><hr/><strong>Note: </strong>This will attempt to add the 'async' or 'defer' attribute to scripts loaded via a plugin (ie, not via 'wp_enqueue_script').  If you have a plugin that you would like added to this list please email <a href="mailto:support@cloughit.com.au">support@cloughit.com.au</a></td></tr>
+                                    <tr><td scope="row" align="left" colspan="2"><hr/><h3>Async JavaScript For Plugins</h3></td></tr>
+                                    <tr><td scope="row" align="left" colspan="2"><hr/><strong>Note: </strong>This will attempt to add the 'async' or 'defer' attribute to scripts loaded via a plugin (ie, not via 'wp_enqueue_script').  If you have a plugin that you would like added to this list please lodge a ticket at <a href="http://cloughit.com.au/support/">http://cloughit.com.au/support/</a></td></tr>
                                     <?php
+                                    $plugins = false;
                                     if (is_plugin_active('autoptimize/autoptimize.php')) {
                                         ?>
                                         <tr><td scope="row" align="left" colspan="2"><hr/><h4>Autoptimize - <a href="https://wordpress.org/plugins/autoptimize/" target="_blank"><?php echo 'https://wordpress.org/plugins/autoptimize/'; ?></a></h4></td></tr>
@@ -162,14 +157,20 @@ function async_javascript_admin() {
                                             <td scope="row" align="left"><input type="checkbox" name="aj_autoptimize_enabled" value="1" <?php echo $aj_autoptimize_enabled; ?> /></td>
                                         </tr>
                                         <?php
+                                        $plugins = true;
                                     }
+									if ( !$plugins ) {
+										?>
+										<tr><td scope="row" align="left" colspan="2">No supported plugins installed or activated.</td></tr>
+										<?php
+									}
                                     ?>
                                 </tbody>
                             </table>
-                            <?php submit_button(); ?> 
+                            <?php submit_button(); ?>
                         </td>
-                        <td style="width:33%;vertical-align: top;">
-                            <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="<?php echo AJ_PLUGIN_URL; ?>images/async-javascript-pro.jpg"></a>
+                        <td style="width:25%;vertical-align: top;">
+                            <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="<?php echo AJ_PLUGIN_URL; ?>images/async-javascript-pro.jpg" style="max-width:100%;"></a>
                         </td>
                     </tr>
                 </tbody>
@@ -187,7 +188,7 @@ function async_javascript_admin() {
  *  @param      string      $handle     The script's registered handle.
  *  @param      string      $src        The script's source URL.
  *  @return     string      $tag        Modified <script> tag
- * 
+ *
  */
 add_filter('script_loader_tag','async_js',20,3);
 function async_js($tag,$handle,$src) {
@@ -229,10 +230,5 @@ function my_autoptimize_defer($defer) {
             return " " . $aj_method . "='" . $aj_method . "' ";
         }
     }
-}
-add_action( 'wp_ajax_async_javascript_dismiss_upgrade', 'async_javascript_dismiss_upgrade' );
-function async_javascript_dismiss_upgrade() {
-    update_option( 'aj_upgrade_notice', AJ_VERSION );
-    die();
 }
 ?>
