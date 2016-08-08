@@ -3,8 +3,8 @@ Contributors: (cloughit)
 Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
-Tested up to: 4.5.2
-Stable tag: 1.16.06.22
+Tested up to: 4.6
+Stable tag: 1.16.08.09
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,11 @@ Please lodge a support request at https://wordpress.org/support/plugin/async-jav
 1. this screen shot description corresponds to async-javascript-screenshot1.jpg and shows the admin page for Async JavaScript
 
 == Changelog ==
+
+= 1.16.08.09 =
+
+* MOD: Added ability to check for spaces in comma separated exclusion list
+* MOD: Added support link
 
 = 1.16.06.22 =
 
