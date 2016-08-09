@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.08.09
+Version: 1.16.08.10
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -199,7 +199,7 @@ function async_js( $tag, $handle, $src ) {
             	$exclusion = trim( $exclusion );
                 if ( $exclusion != '' ) {
                     if ( false !== strpos( strtolower( $src ), strtolower( $exclusion ) ) ) {
-                        return $src;
+                        return $tag;
                     }
                 }
             }
