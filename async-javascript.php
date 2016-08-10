@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.08.10
+Version: 1.16.08.11
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action( 'admin_init', 'aj_admin_init' );
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.06.22' );
+    define( 'AJ_VERSION', '1.16.08.11' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url( '/css/admin.css', __FILE__ )
@@ -38,17 +38,14 @@ function aj_admin_init() {
     wp_localize_script( 'aj_admin_scripts', 'aj', array( 'ajaxurl' => admin_url( 'admin-ajax.php' ) ) );
     register_setting( 'aj_options', 'aj_enabled' );
     register_setting( 'aj_options', 'aj_method' );
+	register_setting( 'aj_options', 'aj_jquery' );
     register_setting( 'aj_options', 'aj_exclusions' );
     register_setting( 'aj_options', 'aj_upgrade_notice' );
     register_setting( 'aj_options', 'autoptimize_enabled' );
     register_setting( 'aj_options', 'aj_autoptimize_enabled' );
+	register_setting( 'aj_options', 'aj_autoptimize_method' );
     $autoptimize_enabled = get_option( 'autoptimize_enabled' );
     $aj_autoptimize_enabled = get_option( 'aj_autoptimize_enabled' );
-    if ( $autoptimize_enabled !== false && $aj_autoptimize_enabled === false ) {
-        $aj_autoptimize_enabled = $autoptimize_enabled;
-        update_option( 'aj_autoptimize_enabled', $aj_autoptimize_enabled );
-        delete_option( 'autoptimize_enabled' );
-    }
 }
 /**
  *  async_javascript_menu()
@@ -89,8 +86,10 @@ function async_javascript_admin() {
             do_settings_sections( 'aj_options' );
             $aj_enabled = ( get_option( 'aj_enabled' ) == 1 ) ? array( true, 'checked', '' ) : array( false, '', 'style="display:none;"' );
             $aj_method = ( get_option( 'aj_method' ) != 'async' ) ? 'defer' : 'async';
+			$aj_jquery = ( get_option( 'aj_jquery' ) ) ? get_option( 'aj_jquery' ) : 'same';
             $aj_exclusions = get_option( 'aj_exclusions' );
             $aj_autoptimize_enabled = ( get_option( 'aj_autoptimize_enabled' ) == 1 ) ? 'checked' : '';
+			$aj_autoptimize_method = ( get_option( 'aj_autoptimize_method' ) != 'async' ) ? 'defer' : 'async';
             ?>
             <table class="form-table" width="100%" cellpadding="10">
                 <tbody>
@@ -130,8 +129,18 @@ function async_javascript_admin() {
                             </table>
                             <table class="form-table" width="100%" cellpadding="10">
                                 <tbody>
+                                    <tr><td scope="row" align="left" colspan="2"><hr/><h3>jQuery Handler</h3></td></tr>
+                                    <tr><td scope="row" align="left" colspan="2">If after enabling Async JavaScript for 'async' or 'defer' you receive jQuery errors in the console, try the following settings:</td></tr>
+                                    <tr>
+                                        <td scope="row" align="left" style="width:20%;">Method</td>
+                                        <td scope="row" align="left"><input type="radio" name="aj_jquery" value="same" <?php if ( $aj_jquery == 'same' ) { echo 'checked'; } ?> /> As Per Selected Method <input type="radio" name="aj_jquery" value="defer" <?php if ($aj_jquery == 'defer') { echo 'checked'; } ?> /> Defer <input type="radio" name="aj_jquery" value="async" <?php if ($aj_jquery == 'async') { echo 'checked'; } ?> /> Async <input type="radio" name="aj_jquery" value="exclude" <?php if ($aj_jquery == 'exclude') { echo 'checked'; } ?> /> Exclude </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="form-table" width="100%" cellpadding="10">
+                                <tbody>
                                     <tr><td scope="row" align="left" colspan="2"><hr/><h3>Script Exclusion</h3></td></tr>
-                                    <tr><td scope="row" align="left" colspan="2"><hr/>Please list any scripts which you would like excluded from being Async/Defered during page load. (comma seperated list eg: jquery.js,jquery-ui.js)</td></tr>
+                                    <tr><td scope="row" align="left" colspan="2">Please list any scripts which you would like excluded from being Async/Defered during page load. (comma seperated list eg: jquery.js,jquery-ui.js)</td></tr>
                                     <tr>
                                         <td scope="row" align="left" style="width:20%;">Exclusions</td>
                                         <td scope="row" align="left"><textarea name="aj_exclusions" style="width:95%;"><?php echo $aj_exclusions; ?></textarea></td>
@@ -141,16 +150,20 @@ function async_javascript_admin() {
                             <table class="form-table aj_method" width="100%" cellpadding="10">
                                 <tbody>
                                     <tr><td scope="row" align="left" colspan="2"><hr/><h3>Async JavaScript For Plugins</h3></td></tr>
-                                    <tr><td scope="row" align="left" colspan="2"><hr/><strong>Note: </strong>This will attempt to add the 'async' or 'defer' attribute to scripts loaded via a plugin (ie, not via 'wp_enqueue_script').  If you have a plugin that you would like added to this list please lodge a ticket at <a href="http://cloughit.com.au/support/">http://cloughit.com.au/support/</a></td></tr>
+                                    <tr><td scope="row" align="left" colspan="2"><strong>Note: </strong>This will attempt to add the 'async' or 'defer' attribute to scripts loaded via a plugin (ie, not via 'wp_enqueue_script').  If you have a plugin that you would like added to this list please lodge a ticket at <a href="https://cloughit.com.au/support/?wpsc_category=8">https://cloughit.com.au/support/</a></td></tr>
                                     <?php
                                     $plugins = false;
-                                    if (is_plugin_active('autoptimize/autoptimize.php')) {
+                                    if ( is_plugin_active( 'autoptimize/autoptimize.php' ) ) {
                                         ?>
                                         <tr><td scope="row" align="left" colspan="2"><hr/><h4>Autoptimize - <a href="https://wordpress.org/plugins/autoptimize/" target="_blank"><?php echo 'https://wordpress.org/plugins/autoptimize/'; ?></a></h4></td></tr>
                                         <tr>
                                             <td scope="row" align="left" style="width:20%;"><label>Enable Autoptimize Support</label></td>
                                             <td scope="row" align="left"><input type="checkbox" name="aj_autoptimize_enabled" value="1" <?php echo $aj_autoptimize_enabled; ?> /></td>
                                         </tr>
+                                        <tr>
+	                                        <td scope="row" align="left" style="width:20%;">Method</td>
+	                                        <td scope="row" align="left"><input type="radio" name="aj_autoptimize_method" value="async" <?php if ( $aj_autoptimize_method == 'async' ) { echo 'checked'; } ?> /> Async <input type="radio" name="aj_autoptimize_method" value="defer" <?php if ( $aj_autoptimize_method == 'defer' ) { echo 'checked'; } ?> /> Defer </td>
+	                                    </tr>
                                         <?php
                                         $plugins = true;
                                     }
@@ -191,6 +204,7 @@ add_filter( 'script_loader_tag', 'async_js', 10, 3 );
 function async_js( $tag, $handle, $src ) {
 	$aj_enabled = ( get_option( 'aj_enabled' ) == 1 ) ? true : false;
     $aj_method = ( get_option( 'aj_method' ) != 'async' ) ? 'defer' : 'async';
+	$aj_jquery = ( get_option( 'aj_jquery' ) ) ? get_option( 'aj_jquery' ) : 'same';
     $aj_exclusions = get_option( 'aj_exclusions' );
     $array_exclusions = !empty( $aj_exclusions ) ? explode( ',', $aj_exclusions ) : array();
     if ( false !== $aj_enabled && false === is_admin() ) {
@@ -204,6 +218,14 @@ function async_js( $tag, $handle, $src ) {
                 }
             }
         }
+		if ( false !== strpos( strtolower( $src ), 'jquery.js' ) ) {
+			if ( $aj_jquery == 'async' || $aj_qjuery == 'defer' ) {
+				$tag = str_replace( 'src=', $aj_jquery . "='" . $aj_jquery . "' src=", $tag );
+        		return $tag;
+			} else if ( $aj_jquery == 'exclude' ) {
+				return $tag;
+			}
+		}
 		$tag = str_replace( 'src=', $aj_method . "='" . $aj_method . "' src=", $tag );
         return $tag;
     }
@@ -223,9 +245,10 @@ function my_autoptimize_defer( $defer ) {
     $aj_enabled = ( get_option( 'aj_enabled' ) == 1 ) ? true : false;
     $aj_method = ( get_option( 'aj_method' ) != 'async' ) ? 'defer' : 'async';
     $aj_autoptimize_enabled = ( get_option( 'aj_autoptimize_enabled' ) == 1 ) ? true : false;
+	$aj_autoptimize_method = ( get_option( 'aj_autoptimize_method' ) != 'async' ) ? 'defer' : 'async';
     if ( false !== $aj_enabled && false === is_admin() ) {
         if ( false !== $aj_autoptimize_enabled ) {
-            return " " . $aj_method . "='" . $aj_method . "' ";
+            return " " . $aj_autoptimize_method . "='" . $aj_autoptimize_method . "' ";
         }
     }
 }

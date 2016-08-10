@@ -4,7 +4,7 @@ Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
 Tested up to: 4.6
-Stable tag: 1.16.08.10
+Stable tag: 1.16.08.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,18 +12,18 @@ Async JavaScript adds a 'async' attribute to scripts loaded via wp_enqueue_scrip
 
 == Description ==
 
-Eliminate Render-blocking JavaScript in above-the-fold content with Async JavaScript.
+Help to eliminate Render-blocking JavaScript in above-the-fold content with Async JavaScript.
 
-Render-blocking JavaScript prevents above-the-fold content on your page from being rendered until the javascript has finished loading.  This can impact on your page speed and ultimately your ranking within search engines.  It can also impact your users experience.
+Render-blocking JavaScript prevents above-the-fold content on your page from being rendered until the JavaScript has finished loading.  This can impact on your page speed and ultimately your ranking within search engines.  It can also impact your users experience.
 
-Async JavaScript adds a 'async' or 'defer' attribute to all scripts loaded by the WordPress wp_enqueue_script function.  This 'async' or 'defer' attribute forces the javascript to be loaded asynchronously or deferred, therefore speeding up page delivery.
+Async JavaScript adds a 'async' or 'defer' attribute to all JavaScripts loaded by the WordPress wp_enqueue_script function.  This 'async' or 'defer' attribute forces the javascript to be loaded asynchronously or deferred, therefore speeding up page delivery.
 
-<em>Take full control with </em><strong>Async JavaScript Pro</strong>
+<em>Want more control? </em><strong>Async JavaScript Pro</strong> allows you to:
 
-* Selective 'async'
-* Selective 'defer'
-* Exclude individual scripts
-* Exclude plugins
+* Selective 'async' - choose which JavaScripts to apply 'async' to
+* Selective 'defer' - choose which JavaScripts to apply 'defer' to
+* Exclude individual scripts - choose which JavaScripts to ignore
+* Exclude plugins - choose local plugin JavaScripts to ignore
 
 <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a>
 
@@ -49,7 +49,7 @@ The 'async' attribute is new in HTML5. It is supported by the following browsers
 
 = Where can I report an error? =
 
-Please lodge a support request at https://wordpress.org/support/plugin/async-javascript
+Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc_category=8" target="_blank">https://cloughit.com.au/support/</a>
 
 = What information should I include when requesting support =
 
@@ -69,6 +69,11 @@ Please lodge a support request at https://wordpress.org/support/plugin/async-jav
 1. this screen shot description corresponds to async-javascript-screenshot1.jpg and shows the admin page for Async JavaScript
 
 == Changelog ==
+
+= 1.16.08.11 =
+
+* NEW: Select jQuery handler
+* NEW: Select Autoptimize handler
 
 = 1.16.08.10 =
 
