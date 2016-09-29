@@ -4,7 +4,7 @@ Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
 Tested up to: 4.6.1
-Stable tag: 1.16.09.29
+Stable tag: 1.16.09.30
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,10 @@ Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc
 1. this screen shot description corresponds to async-javascript-screenshot1.jpg and shows the admin page for Async JavaScript
 
 == Changelog ==
+
+= 1.16.09.30 =
+
+* MOD: Better detection of jQuery core file
 
 = 1.16.08.17 =
 

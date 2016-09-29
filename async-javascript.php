@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.09.29
+Version: 1.16.09.30
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action( 'admin_init', 'aj_admin_init' );
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.09.29' );
+    define( 'AJ_VERSION', '1.16.09.30' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url( '/css/admin.css', __FILE__ )
@@ -222,7 +222,7 @@ function async_js( $tag, $handle, $src ) {
                 }
             }
         }
-		if ( false !== strpos( strtolower( $src ), 'jquery.js' ) ) {
+		if ( false !== strpos( strtolower( $src ), 'js/jquery/jquery.js' ) ) {
 			if ( $aj_jquery == 'async' || $aj_jquery == 'defer' ) {
 				$tag = str_replace( 'src=', $aj_jquery . "='" . $aj_jquery . "' src=", $tag );
         		return $tag;
@@ -246,10 +246,14 @@ function async_js( $tag, $handle, $src ) {
  */
 add_filter( 'autoptimize_filter_js_defer', 'my_autoptimize_defer', 11 );
 function my_autoptimize_defer( $defer ) {
-    $aj_enabled = ( get_option( 'aj_enabled' ) == 1 ) ? true : false;
+	$aj_enabled = ( get_option( 'aj_enabled' ) == 1 ) ? true : false;
+	$aj_enabled = ( isset( $_GET['aj_enabled'] ) && $_GET['aj_enabled'] == 1 ) ? true : $aj_enabled;
     $aj_method = ( get_option( 'aj_method' ) != 'async' ) ? 'defer' : 'async';
+    $aj_method = ( isset( $_GET['aj_method'] ) ) ? $_GET['aj_method'] : $aj_method;
     $aj_autoptimize_enabled = ( get_option( 'aj_autoptimize_enabled' ) == 1 ) ? true : false;
+	$aj_autoptimize_enabled = ( isset( $_GET['aj_autoptimize_enabled'] ) && $_GET['aj_autoptimize_enabled'] == 1 ) ? true : $aj_autoptimize_enabled;
 	$aj_autoptimize_method = ( get_option( 'aj_autoptimize_method' ) != 'async' ) ? 'defer' : 'async';
+	$aj_autoptimize_method = ( isset( $_GET['aj_autoptimize_method'] ) ) ? $_GET['aj_autoptimize_method'] : $aj_autoptimize_method;
     if ( false !== $aj_enabled && false === is_admin() ) {
         if ( false !== $aj_autoptimize_enabled ) {
             return " " . $aj_autoptimize_method . "='" . $aj_autoptimize_method . "' ";
