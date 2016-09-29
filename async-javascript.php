@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.08.17
+Version: 1.16.09.29
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action( 'admin_init', 'aj_admin_init' );
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.08.17' );
+    define( 'AJ_VERSION', '1.16.09.29' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url( '/css/admin.css', __FILE__ )
@@ -203,9 +203,13 @@ function async_javascript_admin() {
 add_filter( 'script_loader_tag', 'async_js', 10, 3 );
 function async_js( $tag, $handle, $src ) {
 	$aj_enabled = ( get_option( 'aj_enabled' ) == 1 ) ? true : false;
+	$aj_enabled = ( isset( $_GET['aj_enabled'] ) && $_GET['aj_enabled'] == 1 ) ? true : $aj_enabled;
     $aj_method = ( get_option( 'aj_method' ) != 'async' ) ? 'defer' : 'async';
+    $aj_method = ( isset( $_GET['aj_method'] ) ) ? $_GET['aj_method'] : $aj_method;
 	$aj_jquery = ( get_option( 'aj_jquery' ) ) ? get_option( 'aj_jquery' ) : 'same';
+	$aj_jquery = ( isset( $_GET['aj_jquery'] ) ) ? $_GET['aj_jquery'] : $aj_jquery;
     $aj_exclusions = get_option( 'aj_exclusions' );
+	$aj_exclusions = ( isset( $_GET['aj_exclusions'] ) ) ? $_GET['aj_exclusions'] : $aj_exclusions;
     $array_exclusions = !empty( $aj_exclusions ) ? explode( ',', $aj_exclusions ) : array();
     if ( false !== $aj_enabled && false === is_admin() ) {
         if ( is_array( $array_exclusions ) && !empty( $array_exclusions ) ) {
