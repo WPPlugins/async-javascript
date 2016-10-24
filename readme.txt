@@ -4,7 +4,7 @@ Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
 Tested up to: 4.6.1
-Stable tag: 1.16.09.30
+Stable tag: 1.16.10.25
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +70,7 @@ Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc
 
 == Changelog ==
 
-= 1.16.10.24 =
+= 1.16.10.25 =
 
 * AD: Crazy One Week Sale
 
