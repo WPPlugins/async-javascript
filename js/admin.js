@@ -36,7 +36,7 @@ jQuery(document).ready(function() {
 		isChecked();
 	});
 
-	jQuery(document).on('click','.aj-upgrade-notice',function() {
+	jQuery(document).on('click','.aj-upgrade-notice .notice-dismiss',function() {
 	    jQuery.ajax({
 	        url: aj.ajaxurl,
 	        data: {

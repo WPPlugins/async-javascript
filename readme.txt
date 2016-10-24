@@ -70,6 +70,10 @@ Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc
 
 == Changelog ==
 
+= 1.16.10.24 =
+
+* AD: Crazy One Week Sale
+
 = 1.16.09.30 =
 
 * MOD: Better detection of jQuery core file
