@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.10.25
+Version: 1.16.12.12
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action( 'admin_init', 'aj_admin_init' );
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.10.25' );
+    define( 'AJ_VERSION', '1.16.12.12' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url( '/css/admin.css', __FILE__ )
@@ -59,9 +59,9 @@ add_action( 'admin_notices', 'async_javascript_upgrade_notice' );
 function async_javascript_upgrade_notice() {
     $aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
     $time = current_time( 'timestamp', 1 );
-    $exp = strtotime( '2016-11-01 00:00:01' );
+    $exp = strtotime( '2017-01-01 00:00:01' );
     if ( $aj_upgrade_notice != AJ_VERSION && $time < $exp ) {
-        echo '<div class="notice notice-info is-dismissible aj-upgrade-notice"><p><em><strong>Crazy One Week Sale!</strong></em> Get Async Javascript Pro for AUD $10.00 (normally AUD $35.00). <strong>Save AUD $25.00!!!</strong> Offer ends 31st Oct 2016. <a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a></p></div>';
+        echo '<div class="notice notice-info is-dismissible aj-upgrade-notice"><p><em><strong>Christmas Sale!</strong></em> Get Async Javascript Pro for USD $10.00 (normally $35.00). <strong>Save $25.00!!!</strong> Offer ends 31st Dec 2016. <a href="https://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a></p></div>';
     }
 }
 /**
@@ -197,10 +197,10 @@ function async_javascript_admin() {
                         <td style="width:25%;vertical-align: top;">
                             <?php
                             $time = current_time( 'timestamp', 1 );
-                            $exp = strtotime( '2016-11-01 00:00:01' );
+                            $exp = strtotime( '2017-01-01 00:00:01' );
                             if ( $time < $exp ) {
                                 ?>
-                                <a href="https://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="https://www.cloughit.com.au/wp-content/uploads/crazy-one-week-sale.jpg" style="max-width:100%;"></a>
+                                <a href="https://cloughit.com.au/product/async-javascript-pro/" target="_blank"><img src="https://www.cloughit.com.au/wp-content/uploads/ajp-christmas-sale.jpg" style="max-width:100%;"></a>
                                 <?
                             } else {
                                 ?>
