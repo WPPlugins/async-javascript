@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.16.12.12
+Version: 1.17.01.14
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,7 +23,7 @@ add_action( 'admin_init', 'aj_admin_init' );
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.16.12.12' );
+    define( 'AJ_VERSION', '1.17.01.14' );
     wp_register_style(
         'aj_admin_styles',
         plugins_url( '/css/admin.css', __FILE__ )
@@ -57,12 +57,28 @@ function aj_admin_init() {
  */
 add_action( 'admin_notices', 'async_javascript_upgrade_notice' );
 function async_javascript_upgrade_notice() {
-    $aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
-    $time = current_time( 'timestamp', 1 );
-    $exp = strtotime( '2017-01-01 00:00:01' );
-    if ( $aj_upgrade_notice != AJ_VERSION && $time < $exp ) {
-        echo '<div class="notice notice-info is-dismissible aj-upgrade-notice"><p><em><strong>Christmas Sale!</strong></em> Get Async Javascript Pro for USD $10.00 (normally $35.00). <strong>Save $25.00!!!</strong> Offer ends 31st Dec 2016. <a href="https://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a></p></div>';
-    }
+	$aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
+	if ( $aj_upgrade_notice != AJ_VERSION ) {
+		$options = array(
+			'timeout' => 10, //seconds
+			'headers' => array(
+				'Accept' => 'application/json',
+			)
+		);
+		$aj_notice_url = 'https://cloughit.com.au/wordpress-plugins/async-javascript/aj-upgrade-notice.json';
+		$aj_notice_json = wp_remote_get( $aj_notice_url, $options );
+		if ( is_array( $aj_notice_json ) && ! is_wp_error( $aj_notice_json ) ) {
+		    $body = wp_remote_retrieve_body( $aj_notice_json );
+		    $aj_notice = json_decode( $body );
+			$exp = strtotime( $aj_notice->expire );
+			$title = $aj_notice->title != '' ? '<string><em>' . stripslashes( $aj_notice->title ) . '</em></strong>' : '';
+			$message = stripslashes( $aj_notice->message );
+			$time = current_time( 'timestamp', 1 );
+			if ( $time < $exp ) {
+		        echo '<div class="notice notice-info is-dismissible aj-upgrade-notice">' . $title . $message . '</div>';
+		    }
+		}
+	}
 }
 /**
  *  async_javascript_menu()

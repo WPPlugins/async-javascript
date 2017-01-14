@@ -3,12 +3,12 @@ Contributors: (cloughit)
 Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
-Tested up to: 4.7
-Stable tag: 1.16.12.12
+Tested up to: 4.7.1
+Stable tag: 1.17.01.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Async JavaScript adds a 'async' attribute to scripts loaded via wp_enqueue_script
+Async JavaScript adds a 'async' or 'defer' attribute to JavaScripts loaded via wp_enqueue_script
 
 == Description ==
 
@@ -16,7 +16,7 @@ Help to eliminate Render-blocking JavaScript in above-the-fold content with Asyn
 
 Render-blocking JavaScript prevents above-the-fold content on your page from being rendered until the JavaScript has finished loading.  This can impact on your page speed and ultimately your ranking within search engines.  It can also impact your users experience.
 
-Async JavaScript adds a 'async' or 'defer' attribute to all JavaScripts loaded by the WordPress wp_enqueue_script function.  This 'async' or 'defer' attribute forces the javascript to be loaded asynchronously or deferred, therefore speeding up page delivery.
+Async JavaScript adds a 'async' or 'defer' attribute to all JavaScripts loaded by the WordPress wp_enqueue_script function.  This 'async' or 'defer' attribute forces the JavaScript to be loaded asynchronously or deferred, therefore speeding up page delivery.
 
 <em>Want more control? </em><strong>Async JavaScript Pro</strong> allows you to:
 
@@ -37,7 +37,7 @@ Just install from your WordPress "Plugins | Add New" screen and all will be well
 
 == Frequently Asked Questions ==
 
-= Which browsers support the 'async' attribute =
+= Which browsers support the 'async' and 'defer' attributes =
 
 The 'async' attribute is new in HTML5. It is supported by the following browsers:
 
@@ -53,7 +53,7 @@ Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc
 
 = What information should I include when requesting support =
 
-* A description of the problem, including screenshots and information from your browser's Error/ debug console
+* A description of the problem, including screenshots and information from your browser's debug console
 * URL of your blog (you can turn Async JavaScript off, but should be willing to turn it briefly on to have the error visible)
 * your Async JavaScript settings (including a description of changes you made to the configuration to try to troubleshoot yourself)
 * the Theme used (including the Theme's download link)
@@ -66,9 +66,13 @@ Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc
 
 == Screenshots ==
 
-1. this screen shot description corresponds to async-javascript-screenshot1.jpg and shows the admin page for Async JavaScript
+Coming soon!
 
 == Changelog ==
+
+= 1.17.01.14 =
+
+* MOD: Update readme.txt information
 
 = 1.16.12.12 =
 
