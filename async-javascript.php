@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 Plugin Name: Async JavaScript
 Plugin URI: https://cloughit.com.au/product/async-javascript/
 Description: Async JavaScript adds a 'async' or 'defer' attribute to scripts loaded via wp_enqueue_script
-Version: 1.17.01.14
+Version: 1.17.01.22
 Author: Clough I.T. Solutions
 Author URI: http://www.cloughit.com.au/
 Text Domain: async-javascript
@@ -23,15 +23,15 @@ add_action( 'admin_init', 'aj_admin_init' );
 function aj_admin_init() {
     define( 'AJ_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
     define( 'AJ_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
-    define( 'AJ_VERSION', '1.17.01.14' );
+    define( 'AJ_VERSION', '1.17.01.22' );
     wp_register_style(
         'aj_admin_styles',
-        plugins_url( '/css/admin.css', __FILE__ )
+        plugins_url( '/css/admin.min.css', __FILE__ )
     );
     wp_enqueue_style( 'aj_admin_styles' );
     wp_enqueue_script(
         'aj_admin_scripts',
-        plugins_url( '/js/admin.js', __FILE__ ),
+        plugins_url( '/js/admin.min.js', __FILE__ ),
         array( 'jquery' ),
         time()
     );
@@ -57,8 +57,7 @@ function aj_admin_init() {
  */
 add_action( 'admin_notices', 'async_javascript_upgrade_notice' );
 function async_javascript_upgrade_notice() {
-	$aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
-	if ( $aj_upgrade_notice != AJ_VERSION ) {
+	if ( is_admin() ) {
 		$options = array(
 			'timeout' => 10, //seconds
 			'headers' => array(
@@ -70,13 +69,16 @@ function async_javascript_upgrade_notice() {
 		if ( is_array( $aj_notice_json ) && ! is_wp_error( $aj_notice_json ) ) {
 		    $body = wp_remote_retrieve_body( $aj_notice_json );
 		    $aj_notice = json_decode( $body );
-			$exp = strtotime( $aj_notice->expire );
-			$title = $aj_notice->title != '' ? '<string><em>' . stripslashes( $aj_notice->title ) . '</em></strong>' : '';
-			$message = stripslashes( $aj_notice->message );
-			$time = current_time( 'timestamp', 1 );
-			if ( $time < $exp ) {
-		        echo '<div class="notice notice-info is-dismissible aj-upgrade-notice">' . $title . $message . '</div>';
-		    }
+			$aj_upgrade_notice = get_option( 'aj_upgrade_notice' );
+			if ( $aj_upgrade_notice != $aj_notice->notice_id ) {
+				$exp = strtotime( $aj_notice->expire );
+				$title = $aj_notice->title != '' ? '<string><em>' . stripslashes( $aj_notice->title ) . '</em></strong>' : '';
+				$message = stripslashes( $aj_notice->message );
+				$time = current_time( 'timestamp', 1 );
+				if ( $time < $exp ) {
+			        echo '<div class="notice notice-info is-dismissible aj-upgrade-notice" data-id="' . $aj_notice->notice_id . '">' . $title . $message . '</div>';
+			    }
+			}
 		}
 	}
 }
@@ -307,7 +309,8 @@ function my_autoptimize_defer( $defer ) {
 }
 add_action( 'wp_ajax_async_javascript_dismiss_upgrade', 'async_javascript_dismiss_upgrade' );
 function async_javascript_dismiss_upgrade() {
-    update_option( 'aj_upgrade_notice', AJ_VERSION );
+	$notice_id = isset( $_REQUEST['notice_id'] ) && $_REQUEST['notice_id'] != '' ? $_REQUEST['notice_id'] : '';
+    update_option( 'aj_upgrade_notice', $notice_id );
     die();
 }
 ?>

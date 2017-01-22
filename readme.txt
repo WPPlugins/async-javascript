@@ -4,7 +4,7 @@ Donate link: http://www.cloughit.com.au/donate/ (coming soon)
 Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
 Requires at least: 2.8
 Tested up to: 4.7.1
-Stable tag: 1.17.01.14
+Stable tag: 1.17.01.22
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,8 @@ The 'async' attribute is new in HTML5. It is supported by the following browsers
 
 Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc_category=8" target="_blank">https://cloughit.com.au/support/</a>
 
+Note: Support is NOT offered via the wordpress.org forums.
+
 = What information should I include when requesting support =
 
 * A description of the problem, including screenshots and information from your browser's debug console
@@ -70,9 +72,14 @@ Coming soon!
 
 == Changelog ==
 
+= 1.17.01.22 =
+
+* MOD: Changes in notice functionality
+
 = 1.17.01.14 =
 
 * MOD: Update readme.txt information
+* MOD: Minify plugin JS & CSS
 
 = 1.16.12.12 =
 

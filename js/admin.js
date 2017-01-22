@@ -37,10 +37,12 @@ jQuery(document).ready(function() {
 	});
 
 	jQuery(document).on('click','.aj-upgrade-notice .notice-dismiss',function() {
+		var notice_id = jQuery( '.aj-upgrade-notice' ).attr( 'data-id' );
 	    jQuery.ajax({
 	        url: aj.ajaxurl,
 	        data: {
-	            action: 'async_javascript_dismiss_upgrade'
+	            action: 'async_javascript_dismiss_upgrade',
+	            notice_id: notice_id
 	        }
 	    });
 	});
