@@ -1,39 +1,28 @@
 === Async JavaScript ===
-Contributors: (cloughit)
-Donate link: http://www.cloughit.com.au/donate/ (coming soon)
-Tags: async,javascript,google,pagespeed,js,speed,performance,boost,render,blocking,above-the-fold
-Requires at least: 2.8
-Tested up to: 4.7.1
-Stable tag: 1.17.01.22
+Contributors: (cloughit), optimizingmatters, futtta, wormeyman
+Donate link: http://blog.futtta.be/2013/10/21/do-not-donate-to-me/
+Tags: async, javascript, pagespeed, performance, render blocking
+Requires at least: 4.6
+Tested up to: 6.2 
+Stable tag: 2.21.08.31
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Async JavaScript adds a 'async' or 'defer' attribute to JavaScripts loaded via wp_enqueue_script
+Async Javascript lets you add 'async' or 'defer' attribute to scripts to exclude to help increase the performance of your WordPress website.
 
 == Description ==
+Eliminate Render-blocking Javascript in above-the-fold content with Async Javascript.
 
-Help to eliminate Render-blocking JavaScript in above-the-fold content with Async JavaScript.
+Render-blocking Javascript prevents above-the-fold content on your page from being rendered until the javascript has finished loading. This can impact on your page speed and ultimately your ranking within search engines. It can also impact your user's experience.
 
-Render-blocking JavaScript prevents above-the-fold content on your page from being rendered until the JavaScript has finished loading.  This can impact on your page speed and ultimately your ranking within search engines.  It can also impact your users experience.
-
-Async JavaScript adds a 'async' or 'defer' attribute to all JavaScripts loaded by the WordPress wp_enqueue_script function.  This 'async' or 'defer' attribute forces the JavaScript to be loaded asynchronously or deferred, therefore speeding up page delivery.
-
-<em>Want more control? </em><strong>Async JavaScript Pro</strong> allows you to:
-
-* Selective 'async' - choose which JavaScripts to apply 'async' to
-* Selective 'defer' - choose which JavaScripts to apply 'defer' to
-* Exclude individual scripts - choose which JavaScripts to ignore
-* Exclude plugins - choose local plugin JavaScripts to ignore
-
-<a href="http://cloughit.com.au/product/async-javascript-pro/" target="_blank">Read more...</a>
+Async JavaScript gives you full control of which scripts to add an 'async' or 'defer' attribute to or to exclude to help increase the performance of your WordPress website.
 
 == Installation ==
-
-Just install from your WordPress "Plugins | Add New" screen and all will be well. Manual installation is very straightforward as well:
+Installation is very straightforward:
 
 1. Upload the zip-file and unzip it in the /wp-content/plugins/ directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Go to `Async JavaScript` menu to load setings page
+3. Go to `Settings` > `Async JavaScript` menu to load settings page
 
 == Frequently Asked Questions ==
 
@@ -47,132 +36,156 @@ The 'async' attribute is new in HTML5. It is supported by the following browsers
 * Safari
 * Opera
 
-= Where can I report an error? =
+= Where can I get help? =
 
-Please lodge a support request at <a href="https://cloughit.com.au/support/?wpsc_category=8" target="_blank">https://cloughit.com.au/support/</a>
+Async JavaScript is supported via [the wordpress.org support forum](https://wordpress.org/support/plugin/async-javascript).
 
-Note: Support is NOT offered via the wordpress.org forums.
+= Do you offer professional support/ configuration services? =
 
-= What information should I include when requesting support =
+We offer premium services for Async JavaScript and full web performance optimization services at [https://autoptimize.com/](https://autoptimize.com/?utm=asyncjs)
 
-* A description of the problem, including screenshots and information from your browser's debug console
-* URL of your blog (you can turn Async JavaScript off, but should be willing to turn it briefly on to have the error visible)
-* your Async JavaScript settings (including a description of changes you made to the configuration to try to troubleshoot yourself)
-* the Theme used (including the Theme's download link)
-* optionally plugins used (if you suspect one or more plugins are raising havoc)
+= What about CSS? =
+
+As the name implies, Async JavaScript is built to enhance JavaScript loading only. Async JavaScript does not have any impact on CSS.
+
+We recommend using the awesome <a href="https://wordpress.org/plugins/autoptimize/">Autoptimize</a> plugin alongside Async JavaScript for CSS optimization.
 
 = I want out, how should I remove Async JavaScript? =
 
 * Disable the plugin
 * Delete the plugin
 
-== Screenshots ==
-
-Coming soon!
-
 == Changelog ==
 
-= 1.17.01.22 =
+= 2.21.08.31 =
 
-* MOD: Changes in notice functionality
+* workaround for issues with some inline JS getting asynced (hat tip to WP Bullet's Mike)
 
-= 1.17.01.14 =
+= 2.21.06.29 =
 
-* MOD: Update readme.txt information
-* MOD: Minify plugin JS & CSS
+* fix for an authenticated stored XSS vulnerability, credits to m0ze for discovering
+* confirmed working with WordPress 5.8 (beta)
 
-= 1.16.12.12 =
+= 2.20.12.09 =
 
-* MOD: WordPress 4.7 Support
-* AD: Christmas Sale Sale
+* fix for some ternary operators warning in PHP 7.4 and up.
+* hard-exclude document.write (WordPress core injects inline JS that has `<script src` in it which AsyncJS acted on)
+* fix for WordPress 5.6 renaming jQuery from jquery.js into jquery.min.js
 
-= 1.16.10.25 =
+= 2.20.03.01 =
 
-* AD: Crazy One Week Sale
+* extra security measure; check the nonce when saving settings/ going through wizard.
+* wizard: if something fails then communicate this onscreen instead of on the console.
+* autoptimize integration: change copy to explain this might or might not be helpful.
 
-= 1.16.09.30 =
+= 2.20.02.27 =
 
-* MOD: Better detection of jQuery core file
+* fix for some nasty issues, thanks for the heads-up Mikey
 
-= 1.16.08.17 =
+= 2.19.07.14 =
 
-* FIX: Typo in variable name
+* add `asyncjs_filter_noptimize` filter
+* changed textdomain to match slug as suggested by Eneko Garrido
+* confirmed working with WordPress 5.2
 
-= 1.16.08.11 =
+= 2.18.12.10 =
 
-* NEW: Select jQuery handler
-* NEW: Select Autoptimize handler
+* the "happy birthday to me" edition ;-)
+* new: added option to disable Async JS for logged in users
+* new: added option to disable Async JS on shop cart/ checkout pages (woocommerce, edd & wp ecommerce)
+* added 'settings'-link to plugin overview screen (hi Mike!)
+* updated the [chosen JS library](https://harvesthq.github.io/chosen/) to 1.8.7
+* confirmed working with WordPress 5.0
 
-= 1.16.08.10 =
+= 2.18.06.13 =
 
-* FIX: Return $tag instead of $src
+* fix integration issue with Autoptimize, thx [for reporting](https://wordpress.org/support/topic/autoptimize-and-async-javascript/) ElephantDude!
 
-= 1.16.08.09 =
+= 2.18.05.24 =
 
-* MOD: Added ability to check for spaces in comma separated exclusion list
-* MOD: Added support link
+* don't async (or defer) on AMP-pages
+* disable async/ defer by when `?aj_noptimize=1` is part of  the URL
 
-= 1.16.06.22 =
+= 2.18.04.23 =
 
-* MOD: Remove admin message marketing
-* MOD: Moved menu item to Settings menu
-* MOD: Fixed marketing image css
-* MOD: Fixed spelling of 'JavaScript' to 'JavaScript'
+* Re-arrange content on the different tabs of the settings page.
+* Continued refactoring of backend code, no functionality should be affected.
+* Remove all images from the project such as the animated hands and progress bar gif.
+* Remove empty rows that added unnecessary space.
+* Switch buttons to use WordPress button styles.
+* Fix broken Dashboard Widget from 2.18.03.15 and reduce font-size to fix text overflow.
+* Remove all CSS !important declarations for easier CSS styling.
+* Remove inline CSS styles.
+* Switch to a CSS based progress bar.
+* Spell check readme.
+* Remove almost all tables from files.
+* Refactor JavaScript.
+* Add wormeyman as a contributor (thanks man!).
 
-= 1.16.06.21 =
+= 2.18.03.15 =
 
-* MOD: converted from 'clean_url' to 'script_loader_tag' filter
+* bugfix: only load asyncjs' JS & CSS on own settings page [as reported by Marat Petrov](https://wordpress.org/support/topic/error-after-update-117/)
+* bugfix: check if jQuery chosen is correctly loaded before using it (based on same report, thanks Marat!)
+* update jQuery Chosen lib
+* small readme tweaks
 
-= 1.16.03.23 =
+= 2.18.03.10 =
 
-* FIX: added check for empty string entered in exclusions
+* ASync JS is now maintained by Frank Goossens (Optimizing Matters), thanks for the great job done David!
+* Moved all Pro features into the standard version.
+* Some code refactoring
+* Made strings ready for translations
 
-= 1.16.03.13 =
+= 2.17.11.15 =
 
-* FIX: Fixed autoptomize settings
-* FIX: Removed redundant settings
+* MOD: Added User Agent to GTMetrix requests
 
-= 1.16.03.12 =
+= 2.17.11.03 =
 
-* FIX: Adjust code flow for registered settings
+* MOD: Check for GTMetrix class existence prior to including class
 
-= 1.16.03.11 =
+= 2.17.10.18 =
 
-* FIX: Properly register options
+* FIX: Issue converting array for plugin & theme exclusions
 
-= 1.16.02.18 =
+= 2.17.09.30 =
 
-* NEW: Added dismissable upgrade notice
+* FIX: Sanitise all $_GET and all $_POST
+* FIX: Add nonce to ajax calls
 
-= 1.16.02.17 =
+= 2.17.06.13 =
 
-* NEW: Added information for Async JavaScript Pro
+* MOD: Dashboard Widget and Notices only available to Administrators
 
-= 1.15.02.23.1 =
+= 2.17.05.08 =
 
-* FIX: Code error fix
+* NEW: Added quick settings buttons to allow common settings to be quickly applied
+* NEW: Added current version info to help page
 
-= 1.15.02.23 =
+= 2.17.05.07 =
 
-* NEW: Tested for WordPress v4.1.1
-* NEW: Added ability to provide a comma seperated list of scripts to be excluded from async/defer (thanks to Nico Ryba for this suggestion)
+* FIX: Some installs not saving plugin/theme exclusions due to theme incompatibility
 
-= 1.14.12.19 =
+= 2.17.05.06 =
 
-* NEW: Tested for Wordpress v4.1
+* MOD/FIX: On some WordPress installs is_plugin_active function being called too early. Moved is_plugin_active into a dedicated function called via admin_init as per codex: https://codex.wordpress.org/Function_Reference/is_plugin_active
 
-= 1.14.12.11.2 =
+= 2.17.05.05 =
 
-* FIX: Repaired broken SVN issue preventing plugin install
+* FIX: Incorrect textarea identifier preventing exclusion save
 
-= 1.14.12.11.1 =
+= 2.17.05.04 =
 
-* FIX: Repaired broken SVN issue preventing plugin install
+* FIX: Resolve early loading of plugin causing a fatal error due to function not available yet
+* FIX: CSS / JS not loading
 
-= 1.14.12.11 =
+= 2.17.05.03 =
 
-* FIX: Updated minor versioning issue
+* MOD: Add text to advise running Wizard is not mandatory
 
-= 1.14.12.10 =
+= 2.17.05.01 =
 
-* Genesis
+* massive Massive MASSIVE rewrite of Async JavaScript!!!
+* Now includes a Setup Wizard, Status page, Settings page and a help page.
+* Communicates directly with GTmetrix (account required)
+* Automatically transfers existing settings from Async JavaScript to Async JavaScript
